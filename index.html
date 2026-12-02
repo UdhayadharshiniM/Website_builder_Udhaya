@@ -762,7 +762,7 @@
             position: relative;
             height: 100%;
             display: grid;
-            grid-template-columns: minmax(0, 620px) minmax(0, 440px);
+            grid-template-columns: minmax(0, 420px) minmax(0, 520px);
             gap: clamp(2rem, 7vw, 7rem);
             align-items: center;
             justify-content: center;
@@ -774,11 +774,6 @@
             position: relative;
             height: min(76vh, 640px);
             overflow: hidden
-        }
-
-        .frame {
-            height: auto;
-            aspect-ratio: 1.6
         }
 
         .frame {
@@ -942,20 +937,12 @@
             box-shadow: 0 24px 50px rgba(0, 0, 0, .35)
         }
 
-        .card .pic::before {
-            content: "";
-            position: absolute;
-            inset: -10%;
-            background: var(--i) center/cover;
-            filter: blur(22px) brightness(.7)
+        .card .pic {
+            background: var(--i) center/cover no-repeat, var(--fb)
         }
 
         .card .pic::after {
-            content: "";
-            display: block;
-            position: absolute;
-            inset: 0;
-            background: var(--i) center/contain no-repeat
+            display: none
         }
 
         .card figcaption {
@@ -1354,12 +1341,13 @@
 
             .story-grid {
                 grid-template-columns: 1fr;
-                grid-template-rows: auto 1fr;
+                grid-template-rows: 46% 1fr;
                 align-content: stretch;
                 gap: 1rem;
                 padding: 4.6rem 1.25rem 1.2rem
             }
 
+            .frame,
             .twin {
                 height: 100%
             }
@@ -2918,10 +2906,11 @@
         }
 
         .mrow {
+            text-align: center;
             white-space: nowrap;
             font-family: var(--serif);
             font-style: italic;
-            font-size: clamp(5rem, 15vw, 14rem);
+            font-size: clamp(3rem, 9vw, 9rem);
             line-height: 1;
             color: transparent;
             -webkit-text-stroke: 1px var(--line);
@@ -2929,7 +2918,7 @@
         }
 
         .mrow.r2 {
-            font-size: clamp(4rem, 11vw, 10rem);
+            font-size: clamp(2.6rem, 7vw, 6.5rem);
             -webkit-text-stroke: 1px var(--rose2);
             opacity: .55
         }
@@ -3358,17 +3347,10 @@
             --img-p4-7: url("https://drive.google.com/thumbnail?id=1RziVN4x4aGeUqTgarVx--9eO7BngnBDb&sz=w700");
             --img-p4-8: url("https://drive.google.com/thumbnail?id=12FeIAtuUdHPwkaM27RhN-_oZDPmZO9lc&sz=w700");
             --img-avatar: url("https://drive.google.com/thumbnail?id=1jxcy0-xBZReSYmee5sP3Ca8GEZOVrV8l&sz=w400");
-            --img-c1: url("https://drive.google.com/thumbnail?id=1t9i2hwi2Bbote01JK1ZMtWaI-I_NeYle&sz=w1000");
-            --img-c2: url("https://drive.google.com/thumbnail?id=1_yI58rOk4brDtGJ-ODj1YUNg0W5wbBs7&sz=w1000");
-            --img-c3: url("https://drive.google.com/thumbnail?id=1Q1ccuDz8Svi9SF8fMKhfpYufuKuL2l60&sz=w1000");
-            --img-c4: url("https://drive.google.com/thumbnail?id=1cG3RprShs3Vml5Z9lHZ9CmMOb9HDAcHx&sz=w1000");
-        }
-
-        [data-theme=light] {
-            --img-c1: url("https://drive.google.com/thumbnail?id=1PtQwco8pXBV_OsuKYoSSs4B-FHZrAo1U&sz=w1000");
-            --img-c2: url("https://drive.google.com/thumbnail?id=1A6X3L4TKBifCif8frTS5SRtdnxAQfyMJ&sz=w1000");
-            --img-c3: url("https://drive.google.com/thumbnail?id=1kTkfHQjRGBMETONB_RnC92yxXyQTQfU1&sz=w1000");
-            --img-c4: url("https://drive.google.com/thumbnail?id=10vViz-nxIvbTwUnjf3dZZDINH-vSBmaT&sz=w1000");
+            --img-c1: url("https://drive.google.com/thumbnail?id=19FeZOJkcVHXNEZpSELmyPaK0ITUK4WnL&sz=w800");
+            --img-c2: url("https://drive.google.com/thumbnail?id=1A9QDmkrVlCNc1WI85mbyS3vfaFxbER2R&sz=w800");
+            --img-c3: url("https://drive.google.com/thumbnail?id=1B6KNj1J63PqrytMHBSXQnj49DyM32sgv&sz=w800");
+            --img-c4: url("https://drive.google.com/thumbnail?id=1-vMD-HZyw_zQo7lWXrtLqX1avmyT0R-U&sz=w800");
         }
 
         #heroBg {
@@ -3818,8 +3800,7 @@
                     <div class="veil"></div>
                 </div>
                 <div class="marq">
-                    <div class="mrow" id="m1">Mathan &amp; Dimple &mdash; Forever &amp; Always &mdash; Forever &amp;
-                        Always &mdash; Forever &amp; Always &mdash;</div>
+                    <div class="mrow" id="m1">Mathan &amp; Dimple</div>
                     <div class="mrow r2" id="m2">I choose you &mdash; I choose you &mdash; I choose you &mdash; I choose
                         you &mdash; I choose you &mdash;</div>
                 </div>
@@ -3842,8 +3823,20 @@
             <button class="pback" data-close><svg viewBox="0 0 24 24">
                     <path d="M19 12H5M11 6l-6 6 6 6" />
                 </svg>Back</button>
-            <button class="music pmusic" aria-label="Play or pause music"><span
-                    class="eq"><i></i><i></i><i></i></span></button>
+            <div class="tools">
+                <button class="music pmusic" aria-label="Play or pause music"><span
+                        class="eq"><i></i><i></i><i></i></span></button>
+                <button class="mode pmode" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+                    </svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4.2" />
+                        <path
+                            d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+                    </svg></button>
+            </div>
         </div>
         <header class="phero">
             <div class="pic"><img class="maroon-desktop"
@@ -3911,8 +3904,20 @@
             <button class="pback" data-close><svg viewBox="0 0 24 24">
                     <path d="M19 12H5M11 6l-6 6 6 6" />
                 </svg>Back</button>
-            <button class="music pmusic" aria-label="Play or pause music"><span
-                    class="eq"><i></i><i></i><i></i></span></button>
+            <div class="tools">
+                <button class="music pmusic" aria-label="Play or pause music"><span
+                        class="eq"><i></i><i></i><i></i></span></button>
+                <button class="mode pmode" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+                    </svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4.2" />
+                        <path
+                            d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+                    </svg></button>
+            </div>
         </div>
         <header class="phero">
             <div class="pic"><img class="maroon-desktop"
@@ -3988,8 +3993,20 @@
             <button class="pback" data-close><svg viewBox="0 0 24 24">
                     <path d="M19 12H5M11 6l-6 6 6 6" />
                 </svg>Back</button>
-            <button class="music pmusic" aria-label="Play or pause music"><span
-                    class="eq"><i></i><i></i><i></i></span></button>
+            <div class="tools">
+                <button class="music pmusic" aria-label="Play or pause music"><span
+                        class="eq"><i></i><i></i><i></i></span></button>
+                <button class="mode pmode" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+                    </svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4.2" />
+                        <path
+                            d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+                    </svg></button>
+            </div>
         </div>
         <header class="phero">
             <div class="pic"><img class="maroon-desktop"
@@ -4064,8 +4081,20 @@
             <button class="pback" data-close><svg viewBox="0 0 24 24">
                     <path d="M19 12H5M11 6l-6 6 6 6" />
                 </svg>Back</button>
-            <button class="music pmusic" aria-label="Play or pause music"><span
-                    class="eq"><i></i><i></i><i></i></span></button>
+            <div class="tools">
+                <button class="music pmusic" aria-label="Play or pause music"><span
+                        class="eq"><i></i><i></i><i></i></span></button>
+                <button class="mode pmode" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+                    </svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4.2" />
+                        <path
+                            d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+                    </svg></button>
+            </div>
         </div>
         <header class="phero">
             <div class="pic"><img class="maroon-desktop"
@@ -4278,14 +4307,17 @@
             const root = document.documentElement;
             const bgm = $('#bgm'), mus = $('#music');
             bgm.volume = 0;
+            const volOK = (() => { try { const t = new Audio(); t.volume = .5; return t.volume === .5 } catch (e) { return false } })();
             function fade(a, v) {
                 clearInterval(a._f);
+                if (!volOK) { if (v) a.play().catch(() => { }); else a.pause(); return }
                 a._f = setInterval(() => { const d = v - a.volume; if (Math.abs(d) < .03) { a.volume = v; clearInterval(a._f); if (!v) a.pause() } else a.volume = clamp(a.volume + Math.sign(d) * .03, 0, 1) }, 60);
             }
             const musicUI = on => { mus.classList.toggle('on', on); $$('.pmusic').forEach(b => b.classList.toggle('on', on)) };
             function musicOn() { bgm.play().then(() => { musicUI(true); fade(bgm, .7) }).catch(() => musicUI(false)) }
-            function musicToggle() { if (mus.classList.contains('on')) { musicUI(false); fade(bgm, 0) } else musicOn() }
+            function musicToggle() { if (mus.classList.contains('on')) { musicUI(false); fade(bgm, 0); if (!volOK) bgm.pause() } else musicOn() }
             mus.addEventListener('click', musicToggle);
+            $$('.pmode').forEach(b => b.addEventListener('click', () => $('#mode').click()));
             window.__startSite = () => { root.classList.remove('locked'); root.classList.add('go'); musicOn() };
 
             $('#mode').addEventListener('click', () => {
@@ -4674,7 +4706,7 @@
                     const fp = pinProgress(fin, fr), k = ease(clamp(fp / .55)) * 2.05;
                     fReveal.style.clipPath = `polygon(50% ${50 - k * 50}%,${50 + k * 50}% 50%,50% ${50 + k * 50}%,${50 - k * 50}% 50%)`;
                     fBg.style.transform = `scale(${1.35 - .35 * ease(clamp(fp / .8))})`;
-                    m1.style.transform = `translate3d(${-fp * 38}%,0,0)`;
+                    m1.style.transform = `translate3d(${(.5 - fp) * 6}vw,0,0)`;
                     m2.style.transform = `translate3d(${-48 + fp * 38}%,0,0)`;
                     const ct = clamp((fp - .55) / .3);
                     fIn.style.opacity = ct; fIn.style.transform = `translate3d(0,${(1 - ct) * 50}px,0) scale(${.94 + .06 * ct})`;
