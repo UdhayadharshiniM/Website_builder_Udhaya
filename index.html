@@ -2362,8 +2362,7 @@
         }
 
         .phero .pic {
-            inset: -6% 0;
-            will-change: transform
+            inset: 0
         }
 
         .ptitle {
@@ -3263,9 +3262,8 @@
 
         @media(min-width:900px) {
             .phero {
-                height: auto;
-                aspect-ratio: 1.6;
-                max-height: 100svh
+                width: 100%;
+                height: min(62.5vw, 100svh)
             }
         }
     </style>
@@ -3278,7 +3276,7 @@
 @media(max-width:899px){
 }
 #lockApp{--img-lock:none}
-@media(max-width:899px){#lockApp{--img-lock:url("@i37504942")}}.phero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+@media(max-width:899px){#lockApp{--img-lock:url("@i37504942")}}.phero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:none}
 html:not([data-theme=light]) .phero .pic img.maroon-desktop,html[data-theme=light] .phero .pic img.lavender-desktop{display:block}
 @media(max-width:899px){.phero .pic img.maroon-desktop,.phero .pic img.lavender-desktop{display:none!important}html:not([data-theme=light]) .phero .pic img.maroon-mobile,html[data-theme=light] .phero .pic img.lavender-mobile{display:block}}
 html[data-theme=light] .ptitle em{color:#5a2fd0}
@@ -3288,7 +3286,7 @@ html[data-theme=light] .ptitle em{color:#5a2fd0}
     <script>(function () {
             var d = JSON.parse(document.getElementById('imgdata').textContent), u = {};
             for (var k in d) { try { var b = atob(d[k]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++)a[i] = b.charCodeAt(i); u[k] = URL.createObjectURL(new Blob([a], { type: 'image/jpeg' })) } catch (e) { u[k] = 'data:image/jpeg;base64,' + d[k] } }
-            var s = document.createElement('style'); s.id = 'images'; s.textContent = document.getElementById('imgcss').textContent.replace(/@(i[0-9a-f]{8})/g, function (m, k) { return u[k] }); document.head.appendChild(s); document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('img[data-k]').forEach(function (i) { i.src = u[i.dataset.k] }) })
+            var s = document.createElement('style'); s.id = 'images'; s.textContent = document.getElementById('imgcss').textContent.replace(/@(i[0-9a-f]{8})/g, function (m, k) { return u[k] }); document.head.appendChild(s); document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('img[data-k]').forEach(function (i) { i.src = u[i.dataset.k] }); console.log('Forever & Always build 2026-12-02-d: ' + document.querySelectorAll('img[data-k]').length + ' chapter banners') })
         })()</script>
 </head>
 
@@ -4302,7 +4300,7 @@ html[data-theme=light] .ptitle em{color:#5a2fd0}
             function pageFx(pg, vh) {
                 const n = +pg.dataset.n, st = pg.scrollTop;
                 const hp = $('.phero .pic', pg), tt = $('.ptitle', pg);
-                hp.style.transform = `translate3d(0,${st * .12}px,0)`;
+                hp.style.transform = 'none';
                 tt.style.transform = `translate3d(0,${-st * .12}px,0)`; tt.style.opacity = clamp(1 - st / (vh * .6));
                 if (n === 1) {
                     const cr = $('.pols', pg).getBoundingClientRect(), t = (cr.top + cr.height / 2 - vh / 2) / vh;
