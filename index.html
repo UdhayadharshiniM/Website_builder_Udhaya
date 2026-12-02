@@ -3289,7 +3289,15 @@
             background: none
         }
 
-        .thumb .pic::after,
+        .thumb .pic::before {
+            display: none
+        }
+
+        .thumb .pic::after {
+            display: block;
+            background: var(--i) center/cover no-repeat
+        }
+
         .pol .pic::after {
             display: block;
             background: var(--i) center/contain no-repeat
@@ -3363,7 +3371,6 @@
             --ar-p4-27: 0.5625;
             --ar-p4-28: 0.75;
             --ar-p4-29: 0.75;
-            --ar-p4-30: 0.75;
             --img-g1: url("https://drive.google.com/thumbnail?id=1ATP2yXEbSZrZq3M0M0WYe00xGIDpGJpP&sz=w1000");
             --img-g2: url("https://drive.google.com/thumbnail?id=1paoaHmH6aWoGTDqsfnXHHzhf39St-Y_J&sz=w700");
             --img-g3: url("https://drive.google.com/thumbnail?id=1-yUrxmK9Dw_zP_hcgts9nIm02jakOmX1&sz=w700");
@@ -3380,7 +3387,7 @@
             --img-t1: url("https://drive.google.com/thumbnail?id=1BZR5QK_1gXHEFtW2auUtqJLVbwBtBlw8&sz=w720");
             --img-t2: url("https://drive.google.com/thumbnail?id=17x7eguPEfsJIGJ2A78JPd-qyKYlxHQiI&sz=w720");
             --img-t3: url("https://drive.google.com/thumbnail?id=1S3BldNI30VD4YTEMSeQOkvCrkanDo7MW&sz=w720");
-            --img-t4: url("https://drive.google.com/thumbnail?id=1odYPwMeTZ4mIabHYtCHkKZHyNxWVHb-9&sz=w800");
+            --img-t4: url("https://drive.google.com/thumbnail?id=10idjdMC5LTjWGgaH68vxITSNZ8ga4s46&sz=w800");
             --img-p1-1: url("https://drive.google.com/thumbnail?id=1B31t9YgT9itNsjnYxxH9UIauFuXBvyBc&sz=w600");
             --img-p1-2: url("https://drive.google.com/thumbnail?id=1dza2A7U9a2wNDqpsWSEajP5O-2VSbuUS&sz=w600");
             --img-p1-3: url("https://drive.google.com/thumbnail?id=1ycU9kfZw5R-R4D9NEkJ5S41qgnkAypmb&sz=w600");
@@ -3423,7 +3430,6 @@
             --img-p4-27: url("https://drive.google.com/thumbnail?id=156lMnSDlHxKfliOPc0XXctRfW1EWXvGq&sz=w600");
             --img-p4-28: url("https://drive.google.com/thumbnail?id=1e2DFd5UmBgbuQe6fNH9LLP_jCkxwOdMg&sz=w600");
             --img-p4-29: url("https://drive.google.com/thumbnail?id=1knaQDeGx4HnQ4ikBTn4QWyZKA7nbkPJW&sz=w600");
-            --img-p4-30: url("https://drive.google.com/thumbnail?id=1FlLQqQCiiaUkAZKXun0SLwB9m8ZvsgQd&sz=w600");
             --img-avatar: url("https://drive.google.com/thumbnail?id=1jxcy0-xBZReSYmee5sP3Ca8GEZOVrV8l&sz=w400");
             --img-c1: url("https://drive.google.com/thumbnail?id=19FeZOJkcVHXNEZpSELmyPaK0ITUK4WnL&sz=w800");
             --img-c2: url("https://drive.google.com/thumbnail?id=1A9QDmkrVlCNc1WI85mbyS3vfaFxbER2R&sz=w800");
@@ -3954,7 +3960,7 @@
                         you &mdash; I choose you &mdash;</div>
                 </div>
                 <div class="f-in" id="fIn">
-                    <span class="tag">The last chapter</span>
+
                     <h2>Will you stay with me, <em>forever</em>?</h2>
                     <p>Today, tomorrow, and every sunrise after &mdash; I choose you, again and again.</p>
                     <div><button class="btn" id="yes">Yes, always <svg viewBox="0 0 24 24">
@@ -4116,7 +4122,7 @@
                         </li>
                         <li class="rv"><time>Mid of 2025</time>
                             <h3>Chennai Diaries </h3>
-                            <p> Romba short time tha.. aana romba memorable aana days. Naraya Sandai.. naraya
+                            <p>Romba short time tha.. aana romba memorable aana days. Naraya Sandai.. naraya
                                 samathanam.. aana adichukittom.. aana atha vida naraya senthukittom..naraya suthunom..
                                 naraya saptom.. ellamae kaatuna intha 2 years la..</p>
                         </li>
@@ -4352,9 +4358,6 @@
                     </div>
                     <div class="ph rv z" style="--ar:var(--ar-p4-29);--d:0.0s">
                         <div class="pic" style="--i:var(--img-p4-29)"></div>
-                    </div>
-                    <div class="ph rv z" style="--ar:var(--ar-p4-30);--d:0.1s">
-                        <div class="pic" style="--i:var(--img-p4-30)"></div>
                     </div>
                 </div>
                 <p class="p4-quote rv b">Home isn't a place. It's the way my heart exhales when <em>you</em> walk in.
@@ -4638,10 +4641,12 @@
             }), { threshold: .16, rootMargin: '0px 0px -6% 0px' });
             $$('main .rv,main .tl-item').forEach(el => io.observe(el));
             function count(b) {
-                const to = +b.dataset.to, plus = b.dataset.plus, t0 = performance.now(), dur = 2200;
+                const raw = b.dataset.to, to = parseFloat(raw), suf = raw.replace(/[\d.,\s]/g, '');
+                if (isNaN(to)) { b.textContent = raw; return }
+                const t0 = performance.now(), dur = 2200;
                 (function step(n) {
                     const p = clamp((n - t0) / dur);
-                    b.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))).toLocaleString('en-US') + (p === 1 && plus ? '+' : '');
+                    b.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))).toLocaleString('en-US') + (p === 1 ? suf : '');
                     if (p < 1) requestAnimationFrame(step);
                 })(t0);
             }
