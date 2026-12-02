@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Tamil:wght@400;500;600&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <script>
         (() => {
@@ -19,8 +19,8 @@
     </script>
     <style>
         :root {
-            --serif: "Playfair Display", Georgia, serif;
-            --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --serif: "Playfair Display", "Noto Serif Tamil", Georgia, serif;
+            --sans: "Manrope", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
             --bg: #17050d;
             --bg2: #2b0b1a;
             --ink: #fff0ee;
@@ -72,6 +72,7 @@
         }
 
         body {
+            font-synthesis: none;
             max-width: 100vw;
             background: var(--bg);
             color: var(--ink);
@@ -96,6 +97,14 @@
             background: none;
             border: 0;
             cursor: pointer
+        }
+
+        :lang(ta),
+        .ta {
+            line-height: 1.5;
+            letter-spacing: 0;
+            word-break: keep-all;
+            overflow-wrap: break-word
         }
 
         h1,
@@ -4488,6 +4497,7 @@
     </script>
     <script>
         (() => {
+            const graphemes = s => typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map(x => x.segment) : [...s];
             const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
             const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
             const lerp = (a, b, t) => a + (b - a) * t;
@@ -4522,7 +4532,7 @@
                 const out = [...h.childNodes].flatMap(n => {
                     const em = n.nodeName === 'EM';
                     return n.textContent.split(/\s+/).filter(Boolean).map(w =>
-                        `<span class="w${em ? ' em' : ''}">` + [...w].map(c => `<span class="l" style="--i:${i++}">${c}</span>`).join('') + '</span>');
+                        `<span class="w${em ? ' em' : ''}">` + graphemes(w).map(c => `<span class="l" style="--i:${i++}">${c}</span>`).join('') + '</span>');
                 });
                 h.setAttribute('aria-label', h.textContent); h.innerHTML = out.join(' ');
                 const wd = $('#words');
@@ -4726,7 +4736,7 @@
                 const w0 = parts[0].h3.textContent.split(' '), w1 = parts[1].h3.textContent.split(' '), w2 = parts[2].h3.textContent.split(' ');
                 parts[0].h3.innerHTML = w0.map(w => `<span class="wm"><span class="wi">${w}</span></span>`).join(' ');
                 parts[0].units = $$('.wi', parts[0].h3);
-                parts[1].h3.innerHTML = w1.map(w => `<span class="cw">${[...w].map(c => `<span class="cx">${c}</span>`).join('')}</span>`).join(' ');
+                parts[1].h3.innerHTML = w1.map(w => `<span class="cw">${graphemes(w).map(c => `<span class="cx">${c}</span>`).join('')}</span>`).join(' ');
                 parts[1].units = $$('.cx', parts[1].h3);
                 parts[2].h3.innerHTML = w2.map(w => `<span class="w3">${w}</span>`).join(' ');
                 parts[2].units = $$('.w3', parts[2].h3);
