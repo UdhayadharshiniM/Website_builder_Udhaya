@@ -919,7 +919,7 @@
             position: relative;
             display: flex;
             gap: clamp(1.2rem, 3vw, 3rem);
-            align-items: flex-end;
+            align-items: center;
             width: max-content;
             padding: 0 10vw clamp(4.2rem, 11vh, 6rem) clamp(1.25rem, 6vw, 6rem);
             will-change: transform
@@ -927,21 +927,35 @@
 
         .card {
             flex: none;
-            width: min(calc((var(--ch) - 3.2rem)*var(--ar)), 86vw);
+            width: min(calc((var(--ch) - 3.2rem)*.75), 72vw);
             will-change: transform
-        }
-
-        .card:nth-child(even) {
-            margin-bottom: clamp(0px, 4.5vh, 2.5rem)
         }
 
         .card .pic {
             position: relative;
             inset: auto;
             width: 100%;
-            aspect-ratio: var(--ar);
+            aspect-ratio: 3/4;
             border-radius: 20px;
+            overflow: hidden;
+            background: none;
             box-shadow: 0 24px 50px rgba(0, 0, 0, .35)
+        }
+
+        .card .pic::before {
+            content: "";
+            position: absolute;
+            inset: -10%;
+            background: var(--i) center/cover;
+            filter: blur(22px) brightness(.7)
+        }
+
+        .card .pic::after {
+            content: "";
+            display: block;
+            position: absolute;
+            inset: 0;
+            background: var(--i) center/contain no-repeat
         }
 
         .card figcaption {
@@ -2546,13 +2560,18 @@
         }
 
         .p2-row {
-            display: grid;
+            display: flex;
+            width: 100%;
+            max-width: 640px;
+            margin-inline: auto;
             gap: 1rem;
             align-items: start;
             margin-top: clamp(2rem, 5vw, 3.5rem)
         }
 
         .p2-row .ph {
+            flex: var(--ar) 1 0;
+            min-width: 0;
             aspect-ratio: var(--ar);
             border-radius: 20px
         }
@@ -3226,7 +3245,6 @@
             }
         }
 
-        .card .pic::after,
         .thumb .pic::after,
         .ph .pic::after,
         .p2-img .pic::after,
@@ -3285,7 +3303,7 @@
             --ar-t1: 0.5625;
             --ar-t2: 0.5625;
             --ar-t3: 0.5625;
-            --ar-t4: 1.7778;
+            --ar-t4: 0.75;
             --ar-p1-1: 0.5625;
             --ar-p1-2: 0.75;
             --ar-p1-3: 0.75;
@@ -3302,6 +3320,8 @@
             --ar-p4-4: 0.5625;
             --ar-p4-5: 0.75;
             --ar-p4-6: 0.75;
+            --ar-p4-7: 0.75;
+            --ar-p4-8: 0.75;
             --img-g1: url("https://drive.google.com/thumbnail?id=1ATP2yXEbSZrZq3M0M0WYe00xGIDpGJpP&sz=w1000");
             --img-g2: url("https://drive.google.com/thumbnail?id=1paoaHmH6aWoGTDqsfnXHHzhf39St-Y_J&sz=w700");
             --img-g3: url("https://drive.google.com/thumbnail?id=1-yUrxmK9Dw_zP_hcgts9nIm02jakOmX1&sz=w700");
@@ -3318,7 +3338,7 @@
             --img-t1: url("https://drive.google.com/thumbnail?id=1BZR5QK_1gXHEFtW2auUtqJLVbwBtBlw8&sz=w720");
             --img-t2: url("https://drive.google.com/thumbnail?id=17x7eguPEfsJIGJ2A78JPd-qyKYlxHQiI&sz=w720");
             --img-t3: url("https://drive.google.com/thumbnail?id=1S3BldNI30VD4YTEMSeQOkvCrkanDo7MW&sz=w720");
-            --img-t4: url("https://drive.google.com/thumbnail?id=1k0Ak9A5zCRRsUdO2Ggpam52k-saqANzd&sz=w1000");
+            --img-t4: url("https://drive.google.com/thumbnail?id=1odYPwMeTZ4mIabHYtCHkKZHyNxWVHb-9&sz=w800");
             --img-p1-1: url("https://drive.google.com/thumbnail?id=1B31t9YgT9itNsjnYxxH9UIauFuXBvyBc&sz=w600");
             --img-p1-2: url("https://drive.google.com/thumbnail?id=1dza2A7U9a2wNDqpsWSEajP5O-2VSbuUS&sz=w600");
             --img-p1-3: url("https://drive.google.com/thumbnail?id=1ycU9kfZw5R-R4D9NEkJ5S41qgnkAypmb&sz=w600");
@@ -3335,6 +3355,8 @@
             --img-p4-4: url("https://drive.google.com/thumbnail?id=1LV11d0XMWwgiJnkXkFMvaD1AQBzpecDf&sz=w600");
             --img-p4-5: url("https://drive.google.com/thumbnail?id=1YIeE-BnV1YBfZ8-XjUbyXKXpuxa-h1W2&sz=w700");
             --img-p4-6: url("https://drive.google.com/thumbnail?id=1BDZ9BUoKzupG4YcQZUIUhUW54qLshIkz&sz=w700");
+            --img-p4-7: url("https://drive.google.com/thumbnail?id=1RziVN4x4aGeUqTgarVx--9eO7BngnBDb&sz=w700");
+            --img-p4-8: url("https://drive.google.com/thumbnail?id=12FeIAtuUdHPwkaM27RhN-_oZDPmZO9lc&sz=w700");
             --img-avatar: url("https://drive.google.com/thumbnail?id=1jxcy0-xBZReSYmee5sP3Ca8GEZOVrV8l&sz=w400");
             --img-c1: url("https://drive.google.com/thumbnail?id=1t9i2hwi2Bbote01JK1ZMtWaI-I_NeYle&sz=w1000");
             --img-c2: url("https://drive.google.com/thumbnail?id=1_yI58rOk4brDtGJ-ODj1YUNg0W5wbBs7&sz=w1000");
@@ -3936,7 +3958,7 @@
                         </li>
                     </ol>
                 </div>
-                <div class="p2-row" style="grid-template-columns:calc(var(--ar-p2-2)*1fr) calc(var(--ar-p2-3)*1fr)">
+                <div class="p2-row">
                     <div class="ph rv z" style="--ar:var(--ar-p2-2);">
                         <div class="pic" style="--i:var(--img-p2-2)"></div>
                     </div>
@@ -4084,6 +4106,12 @@
                     </div>
                     <div class="ph f rv z" style="--ar:var(--ar-p4-6);--d:0.3s">
                         <div class="pic" style="--i:var(--img-p4-6)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-7);--d:0.3s">
+                        <div class="pic" style="--i:var(--img-p4-7)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-8);--d:0.4s">
+                        <div class="pic" style="--i:var(--img-p4-8)"></div>
                     </div>
                 </div>
                 <p class="p4-quote rv b">Home isn't a place. It's the way my heart exhales when <em>you</em> walk in.
