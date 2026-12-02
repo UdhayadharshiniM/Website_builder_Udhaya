@@ -985,7 +985,7 @@
         }
 
         .q-wrap .pic {
-            inset: -14% 0
+            inset: 0
         }
 
         .q-in {
@@ -1353,7 +1353,7 @@
 
             .story-grid {
                 grid-template-columns: 1fr;
-                grid-template-rows: 46% 1fr;
+                grid-template-rows: 52% 1fr;
                 align-content: stretch;
                 gap: 1rem;
                 padding: 4.6rem 1.25rem 1.2rem
@@ -1362,6 +1362,13 @@
             .frame,
             .twin {
                 height: 100%
+            }
+
+            .frame {
+                width: auto;
+                aspect-ratio: 3/4;
+                max-width: 100%;
+                justify-self: center
             }
 
             .chap {
@@ -3326,6 +3333,28 @@
             --ar-g15: 1.0;
             --ar-p4-7: 0.75;
             --ar-p4-8: 0.75;
+            --ar-p4-9: 0.75;
+            --ar-p4-10: 0.5625;
+            --ar-p4-11: 0.75;
+            --ar-p4-12: 0.75;
+            --ar-p4-13: 0.75;
+            --ar-p4-14: 0.75;
+            --ar-p4-15: 0.75;
+            --ar-p4-16: 0.5625;
+            --ar-p4-17: 0.75;
+            --ar-p4-18: 0.75;
+            --ar-p4-19: 0.75;
+            --ar-p4-20: 0.75;
+            --ar-p4-21: 0.75;
+            --ar-p4-22: 0.75;
+            --ar-p4-23: 0.75;
+            --ar-p4-24: 1.3333;
+            --ar-p4-25: 0.75;
+            --ar-p4-26: 0.75;
+            --ar-p4-27: 0.5625;
+            --ar-p4-28: 0.75;
+            --ar-p4-29: 0.75;
+            --ar-p4-30: 0.75;
             --img-g1: url("https://drive.google.com/thumbnail?id=1ATP2yXEbSZrZq3M0M0WYe00xGIDpGJpP&sz=w1000");
             --img-g2: url("https://drive.google.com/thumbnail?id=1paoaHmH6aWoGTDqsfnXHHzhf39St-Y_J&sz=w700");
             --img-g3: url("https://drive.google.com/thumbnail?id=1-yUrxmK9Dw_zP_hcgts9nIm02jakOmX1&sz=w700");
@@ -3364,6 +3393,28 @@
             --img-g15: url("https://drive.google.com/thumbnail?id=10h8tzOWF0WI-sU1hcycgdqBwq3rcrJXc&sz=w800");
             --img-p4-7: url("https://drive.google.com/thumbnail?id=1RziVN4x4aGeUqTgarVx--9eO7BngnBDb&sz=w700");
             --img-p4-8: url("https://drive.google.com/thumbnail?id=12FeIAtuUdHPwkaM27RhN-_oZDPmZO9lc&sz=w700");
+            --img-p4-9: url("https://drive.google.com/thumbnail?id=1irBcAz5FzY2DNt15VRd6KiYy1sF4tOoC&sz=w600");
+            --img-p4-10: url("https://drive.google.com/thumbnail?id=1ipgrHvN6L3ZsQfqbNHFB1OSZx8pUrnes&sz=w600");
+            --img-p4-11: url("https://drive.google.com/thumbnail?id=1FF7F2W4_1f6WgqdGCVWGEvfOeNsMl4p0&sz=w600");
+            --img-p4-12: url("https://drive.google.com/thumbnail?id=1XsSyg12EIkvmQv4fV4czI6QRy7XOJGZu&sz=w600");
+            --img-p4-13: url("https://drive.google.com/thumbnail?id=1HxUuKa2GuH_35FC6XdDBMhmpsEPWQ_Dn&sz=w600");
+            --img-p4-14: url("https://drive.google.com/thumbnail?id=12L-VPiG4yxzXAOlvBlf-SzejSg6T9UcO&sz=w600");
+            --img-p4-15: url("https://drive.google.com/thumbnail?id=144bOmzQEaMYdiHLqHxa3LltoedjCxG0B&sz=w600");
+            --img-p4-16: url("https://drive.google.com/thumbnail?id=1GpqVNUhHf445T5tELxYG_orsPd1AlH2X&sz=w600");
+            --img-p4-17: url("https://drive.google.com/thumbnail?id=1RUnYlvG8yyVvV75pDRxHKy8TgA0gUuuN&sz=w600");
+            --img-p4-18: url("https://drive.google.com/thumbnail?id=1jqSC08b7gB0g-RfvaurWvGGqWpsbKc_P&sz=w600");
+            --img-p4-19: url("https://drive.google.com/thumbnail?id=1F8XrGgi1aZqmSyYsjBdQzXuQwOWCvX-a&sz=w600");
+            --img-p4-20: url("https://drive.google.com/thumbnail?id=1lwciIteKOvjB5OWyho89zXmD5UekLQbR&sz=w600");
+            --img-p4-21: url("https://drive.google.com/thumbnail?id=1TMhZZ-kw94jtn4Oej567TNvFbuqD_YkP&sz=w600");
+            --img-p4-22: url("https://drive.google.com/thumbnail?id=1ZykvdcXe8UHxJSjFznKWi0Kd8iPJgnoc&sz=w600");
+            --img-p4-23: url("https://drive.google.com/thumbnail?id=1uFnRtjRRKcQT34pbsOaXA2ip4DYcF9Ry&sz=w600");
+            --img-p4-24: url("https://drive.google.com/thumbnail?id=12sMnlDMnsv9w3TdwMr8wlIGwAt9v8qkB&sz=w600");
+            --img-p4-25: url("https://drive.google.com/thumbnail?id=1g-Nr0V8adGCdQhACNW2iAU9XWRDHfTj5&sz=w600");
+            --img-p4-26: url("https://drive.google.com/thumbnail?id=10idjdMC5LTjWGgaH68vxITSNZ8ga4s46&sz=w600");
+            --img-p4-27: url("https://drive.google.com/thumbnail?id=156lMnSDlHxKfliOPc0XXctRfW1EWXvGq&sz=w600");
+            --img-p4-28: url("https://drive.google.com/thumbnail?id=1e2DFd5UmBgbuQe6fNH9LLP_jCkxwOdMg&sz=w600");
+            --img-p4-29: url("https://drive.google.com/thumbnail?id=1knaQDeGx4HnQ4ikBTn4QWyZKA7nbkPJW&sz=w600");
+            --img-p4-30: url("https://drive.google.com/thumbnail?id=1FlLQqQCiiaUkAZKXun0SLwB9m8ZvsgQd&sz=w600");
             --img-avatar: url("https://drive.google.com/thumbnail?id=1jxcy0-xBZReSYmee5sP3Ca8GEZOVrV8l&sz=w400");
             --img-c1: url("https://drive.google.com/thumbnail?id=19FeZOJkcVHXNEZpSELmyPaK0ITUK4WnL&sz=w800");
             --img-c2: url("https://drive.google.com/thumbnail?id=1A9QDmkrVlCNc1WI85mbyS3vfaFxbER2R&sz=w800");
@@ -3446,7 +3497,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: none
         }
 
@@ -3456,6 +3507,19 @@
         }
 
         @media(max-width:899px) {
+            .q-wrap .pic img {
+                object-fit: cover;
+                opacity: .32
+            }
+
+            .q-wrap #qText,
+            .q-wrap cite {
+                text-shadow: 0 2px 18px rgba(0, 0, 0, .65)
+            }
+
+            html[data-theme=light] .q-wrap #qText {
+                text-shadow: 0 1px 14px rgba(255, 255, 255, .8)
+            }
 
             .q-wrap .pic img.sea-dark-desktop,
             .q-wrap .pic img.sea-light-desktop {
@@ -4204,6 +4268,72 @@
                     <div class="ph rv z" style="--ar:var(--ar-p4-8);--d:0.4s">
                         <div class="pic" style="--i:var(--img-p4-8)"></div>
                     </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-9);--d:0.0s">
+                        <div class="pic" style="--i:var(--img-p4-9)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-10);--d:0.1s">
+                        <div class="pic" style="--i:var(--img-p4-10)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-11);--d:0.2s">
+                        <div class="pic" style="--i:var(--img-p4-11)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-12);--d:0.3s">
+                        <div class="pic" style="--i:var(--img-p4-12)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-13);--d:0.0s">
+                        <div class="pic" style="--i:var(--img-p4-13)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-14);--d:0.1s">
+                        <div class="pic" style="--i:var(--img-p4-14)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-15);--d:0.2s">
+                        <div class="pic" style="--i:var(--img-p4-15)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-16);--d:0.3s">
+                        <div class="pic" style="--i:var(--img-p4-16)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-17);--d:0.0s">
+                        <div class="pic" style="--i:var(--img-p4-17)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-18);--d:0.1s">
+                        <div class="pic" style="--i:var(--img-p4-18)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-19);--d:0.2s">
+                        <div class="pic" style="--i:var(--img-p4-19)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-20);--d:0.3s">
+                        <div class="pic" style="--i:var(--img-p4-20)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-21);--d:0.0s">
+                        <div class="pic" style="--i:var(--img-p4-21)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-22);--d:0.1s">
+                        <div class="pic" style="--i:var(--img-p4-22)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-23);--d:0.2s">
+                        <div class="pic" style="--i:var(--img-p4-23)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-24);--d:0.3s">
+                        <div class="pic" style="--i:var(--img-p4-24)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-25);--d:0.0s">
+                        <div class="pic" style="--i:var(--img-p4-25)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-26);--d:0.1s">
+                        <div class="pic" style="--i:var(--img-p4-26)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-27);--d:0.2s">
+                        <div class="pic" style="--i:var(--img-p4-27)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-28);--d:0.3s">
+                        <div class="pic" style="--i:var(--img-p4-28)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-29);--d:0.0s">
+                        <div class="pic" style="--i:var(--img-p4-29)"></div>
+                    </div>
+                    <div class="ph rv z" style="--ar:var(--ar-p4-30);--d:0.1s">
+                        <div class="pic" style="--i:var(--img-p4-30)"></div>
+                    </div>
                 </div>
                 <p class="p4-quote rv b">Home isn't a place. It's the way my heart exhales when <em>you</em> walk in.
                 </p>
@@ -4755,7 +4885,7 @@
                     const qe = ease(qp);
                     qWrap.style.clipPath = `inset(0 ${(1 - qe) * 50}% 0 ${(1 - qe) * 50}% round ${(1 - qe) * 70}px)`;
                     qSlit.style.opacity = clamp(1.2 - qe * 1.6); qSlit.style.transform = `scaleY(${.3 + .7 * clamp(qp * 2.5)})`;
-                    qBg.style.transform = `translate3d(0,${-qr.top * .14}px,0) scale(${1.25 - qp * .15})`;
+                    qBg.style.transform = `scale(${1.04 - qp * .04})`;
                     const lp = clamp((qp - .4) / .5);
                     qLines.forEach((l, k) => { l.style.transform = `translate3d(0,${(1 - ease(clamp(lp * 3 - k))) * 108}%,0)` });
                 }
