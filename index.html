@@ -66,7 +66,13 @@
             -webkit-text-size-adjust: 100%
         }
 
+        html {
+            overflow-x: clip;
+            max-width: 100%
+        }
+
         body {
+            max-width: 100vw;
             background: var(--bg);
             color: var(--ink);
             font-family: var(--sans);
@@ -514,6 +520,12 @@
             inset: -6%
         }
 
+        @media(max-width:899px) {
+            #hero .pic {
+                inset: 0
+            }
+        }
+
         .hero-in {
             position: relative;
             z-index: 2;
@@ -865,8 +877,8 @@
         }
 
         #gallery {
-            height: 640vh;
-            height: 640svh;
+            height: 780vh;
+            height: 780svh;
             background: var(--bg)
         }
 
@@ -3309,6 +3321,9 @@
             --ar-p4-4: 0.5625;
             --ar-p4-5: 0.75;
             --ar-p4-6: 0.75;
+            --ar-g13: 1.3333;
+            --ar-g14: 0.75;
+            --ar-g15: 1.0;
             --ar-p4-7: 0.75;
             --ar-p4-8: 0.75;
             --img-g1: url("https://drive.google.com/thumbnail?id=1ATP2yXEbSZrZq3M0M0WYe00xGIDpGJpP&sz=w1000");
@@ -3344,6 +3359,9 @@
             --img-p4-4: url("https://drive.google.com/thumbnail?id=1LV11d0XMWwgiJnkXkFMvaD1AQBzpecDf&sz=w600");
             --img-p4-5: url("https://drive.google.com/thumbnail?id=1YIeE-BnV1YBfZ8-XjUbyXKXpuxa-h1W2&sz=w700");
             --img-p4-6: url("https://drive.google.com/thumbnail?id=1BDZ9BUoKzupG4YcQZUIUhUW54qLshIkz&sz=w700");
+            --img-g13: url("https://drive.google.com/thumbnail?id=1XDgrrlXtesym4ydXoA9kwXneICl55593&sz=w1000");
+            --img-g14: url("https://drive.google.com/thumbnail?id=14DUrfN69TxERg8hVFKFefA6bu8j6NAB8&sz=w800");
+            --img-g15: url("https://drive.google.com/thumbnail?id=10h8tzOWF0WI-sU1hcycgdqBwq3rcrJXc&sz=w800");
             --img-p4-7: url("https://drive.google.com/thumbnail?id=1RziVN4x4aGeUqTgarVx--9eO7BngnBDb&sz=w700");
             --img-p4-8: url("https://drive.google.com/thumbnail?id=12FeIAtuUdHPwkaM27RhN-_oZDPmZO9lc&sz=w700");
             --img-avatar: url("https://drive.google.com/thumbnail?id=1jxcy0-xBZReSYmee5sP3Ca8GEZOVrV8l&sz=w400");
@@ -3413,6 +3431,41 @@
 
         .phero .veil {
             background: linear-gradient(180deg, transparent 40%, var(--shade2))
+        }
+
+        .q-wrap .pic {
+            background: none
+        }
+
+        .q-wrap .pic::after {
+            display: none
+        }
+
+        .q-wrap .pic img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none
+        }
+
+        html:not([data-theme=light]) .q-wrap .pic img.sea-dark-desktop,
+        html[data-theme=light] .q-wrap .pic img.sea-light-desktop {
+            display: block
+        }
+
+        @media(max-width:899px) {
+
+            .q-wrap .pic img.sea-dark-desktop,
+            .q-wrap .pic img.sea-light-desktop {
+                display: none !important
+            }
+
+            html:not([data-theme=light]) .q-wrap .pic img.sea-dark-mobile,
+            html[data-theme=light] .q-wrap .pic img.sea-light-mobile {
+                display: block
+            }
         }
     </style>
 </head>
@@ -3622,7 +3675,7 @@
                     <h2>Moments we <em>kept</em></h2>
                     <p>Scroll through our little universe.</p>
                 </div>
-                <div class="g-meta"><span id="gCount">01</span><i><b id="gBar"></b></i><span>12</span></div>
+                <div class="g-meta"><span id="gCount">01</span><i><b id="gBar"></b></i><span>15</span></div>
                 <div class="g-track" id="gTrack">
                     <figure class="card" style="--ar:var(--ar-g1);">
                         <div class="pic" style="--i:var(--img-g1)"></div>
@@ -3672,6 +3725,18 @@
                         <div class="pic" style="--i:var(--img-g12)"></div>
                         <figcaption>Still falling</figcaption>
                     </figure>
+                    <figure class="card" style="--ar:var(--ar-g13);">
+                        <div class="pic" style="--i:var(--img-g13)"></div>
+                        <figcaption>Somewhere on the way</figcaption>
+                    </figure>
+                    <figure class="card" style="--ar:var(--ar-g14);">
+                        <div class="pic" style="--i:var(--img-g14)"></div>
+                        <figcaption>Soft kisses</figcaption>
+                    </figure>
+                    <figure class="card" style="--ar:var(--ar-g15);">
+                        <div class="pic" style="--i:var(--img-g15)"></div>
+                        <figcaption>Sneaky, sweet kisses</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -3679,8 +3744,17 @@
         <section id="quote" data-t="Promise">
             <i class="q-slit" id="qSlit"></i>
             <div class="q-wrap" id="qWrap">
-                <div class="pic" id="qBg" style="--i:var(--img-quote)"></div>
-                <div class="veil"></div>
+                <div class="pic" id="qBg"><img class="sea-dark-desktop"
+                        src="https://drive.google.com/thumbnail?id=1B_hH-R4xW4Lx0dqZiBWATGREuW7Z3OMy&sz=w1920"
+                        loading="lazy" decoding="async" referrerpolicy="no-referrer" alt=""><img
+                        class="sea-light-desktop"
+                        src="https://drive.google.com/thumbnail?id=18CwypWNIzvQtayLk77GjtIPkC6HV3twV&sz=w1920"
+                        loading="lazy" decoding="async" referrerpolicy="no-referrer" alt=""><img class="sea-dark-mobile"
+                        src="https://drive.google.com/thumbnail?id=11VO3BP2uiTEOyp-Q0MWndzihjG3xx3HB&sz=w1080"
+                        loading="lazy" decoding="async" referrerpolicy="no-referrer" alt=""><img
+                        class="sea-light-mobile"
+                        src="https://drive.google.com/thumbnail?id=1dMDlGuqF7Y-kGi1bJeYTrcnEmx5_0l3c&sz=w1080"
+                        loading="lazy" decoding="async" referrerpolicy="no-referrer" alt=""></div>
                 <div class="q-in">
                     <svg viewBox="0 0 24 24">
                         <use href="#hrt" />
@@ -3962,18 +4036,6 @@
                             <p>Five more minutes became fifty. Somehow, the night still felt too short.</p>
                         </li>
                     </ol>
-                </div>
-                <div class="p2-row">
-                    <div class="ph rv z" style="--ar:var(--ar-p2-2);">
-                        <div class="pic" style="--i:var(--img-p2-2)"></div>
-                    </div>
-                    <div class="ph rv z" style="--ar:var(--ar-p2-3);--d:.15s">
-                        <div class="pic" style="--i:var(--img-p2-3)"></div>
-                    </div>
-                </div>
-                <div class="menu rv">
-                    <h3>What we ordered</h3>
-                    <p>Two lattes &middot; One slice of cake &middot; Two forks<br>All the time in the world</p>
                 </div>
             </div>
         </section>
