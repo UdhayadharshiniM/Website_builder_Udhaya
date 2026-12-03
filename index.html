@@ -2287,7 +2287,7 @@
             height: 100svh;
             display: grid;
             place-items: center;
-            perspective: 2600px
+            perspective: 1700px
         }
 
         .dclose {
@@ -2438,6 +2438,7 @@
         }
 
         .leaf {
+            box-shadow: -18px 0 40px rgba(0, 0, 0, .35);
             position: absolute;
             inset: 0;
             transform-origin: left center;
@@ -2447,6 +2448,16 @@
 
         .leaf .pg.b {
             transform: rotateY(180deg)
+        }
+
+        .cast {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(30, 15, 4, .75), rgba(30, 15, 4, .2) 60%, transparent);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+            border-radius: 0 8px 8px 0
         }
 
         .lsh {
@@ -5250,7 +5261,7 @@
             const root = document.documentElement, diary = document.getElementById('diary'), spread = document.getElementById('dspread'), space = document.getElementById('dspace'), hint = document.getElementById('dhint');
             const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
             const mq = matchMedia('(max-width:899px)');
-            let pages = [], steps = [], total = 1, leaves = [], sheets = [], mobile = false, built = false, sp = 0, raf = 0, opened = false;
+            let castEl = { style: {} }, fa = {}, lastT = 0, pages = [], steps = [], total = 1, leaves = [], sheets = [], mobile = false, built = false, sp = 0, raf = 0, opened = false;
             const tpl = () => [...document.getElementById('diaryPages').content.querySelectorAll('.dpage')];
             function words(el) {
                 const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = [];
@@ -5288,13 +5299,14 @@
                 if (mobile) {
                     pages = src.map((s, i) => mk(s, 'l', i + 1));
                     pages.forEach((p, i) => { const sh = document.createElement('div'); sh.className = 'sheet'; sh.style.zIndex = pages.length - i; sh.appendChild(p.el); spread.appendChild(sh); sheets.push(sh) });
-                    pages.forEach((p, i) => { steps.push({ t: 'r', i, w: mkw(p) }); if (i < pages.length - 1) steps.push({ t: 'f', i, w: .8 }) });
+                    pages.forEach((p, i) => { steps.push({ t: 'r', i, w: mkw(p) }); if (i < pages.length - 1) steps.push({ t: 'f', i, w: .5 }) });
                 } else {
                     const L = document.createElement('div'); L.className = 'half left'; const R = document.createElement('div'); R.className = 'half right';
                     spread.append(L, R);
                     pages = src.map((s, i) => mk(s, i % 2 ? 'r' : 'l', i + 1));
                     L.appendChild(pages[0].el);
                     const base = mk(null, 'r', 0); R.appendChild(base.el);
+                    const cast = document.createElement('i'); cast.className = 'cast'; R.appendChild(cast);
                     const n = pages.length, LC = Math.ceil((n - 1) / 2);
                     steps.push({ t: 'r', i: 0, w: mkw(pages[0]) });
                     for (let k = 0; k < LC; k++) {
@@ -5304,23 +5316,25 @@
                         if (b) { b.el.className = 'pg l b'; leaf.appendChild(b.el) }
                         R.appendChild(leaf); leaves.push({ el: leaf, k, hasBack: !!b, f: 0 });
                         steps.push({ t: 'r', i: 2 * k + 1, w: mkw(f) });
-                        if (b) { steps.push({ t: 'f', i: k, w: .8 }); steps.push({ t: 'r', i: 2 * k + 2, w: mkw(b) }) }
+                        if (b) { steps.push({ t: 'f', i: k, w: .5 }); steps.push({ t: 'r', i: 2 * k + 2, w: mkw(b) }) }
                     }
                 }
                 total = steps.reduce((s, x) => s + x.w, 0);
+                castEl = spread.querySelector('.cast');
                 let acc = 0; steps.forEach(s => { s.a = acc; acc += s.w });
                 space.style.height = (innerHeight * (1 + total * .7)) + 'px';
                 built = true;
                 requestAnimationFrame(() => pages.forEach(fit));
             }
-            function apply(p) {
+            function apply(p, dt) {
                 const x = p * total;
                 pages.forEach(pg => pg.r = 0);
                 const fl = {};
                 steps.forEach(s => {
                     const t = clamp((x - s.a) / s.w);
-                    if (s.t === 'r') pages[s.i].r = t; else fl[s.i] = t;
+                    if (s.t === 'r') pages[s.i].r = t; else fl[s.i] = x >= s.a + s.w * .12 ? 1 : 0;
                 });
+                Object.keys(fl).forEach(k => { const c = fa[k] || 0, d = dt / 1.4; fa[k] = fl[k] > c ? Math.min(1, c + d) : Math.max(0, c - d); fl[k] = fa[k] });
                 pages.forEach(pg => {
                     const n = pg.w.length, v = pg.r * (n + 3);
                     pg.w.forEach((w, i) => { const o = clamp(v - i); w.style.opacity = o; w.style.transform = `translateY(${(1 - o) * 4}px)`; w.style.filter = `blur(${(1 - o) * 1.2}px)` });
@@ -5334,12 +5348,13 @@
                         pages[i].sh.style.opacity = Math.sin(e * Math.PI) * .9;
                     });
                 } else {
-                    const N = leaves.length;
+                    const N = leaves.length; castEl.style.opacity = 0;
                     leaves.forEach(l => {
-                        const f = fl[l.k] || 0, e = f * f * (3 - 2 * f);
-                        l.el.style.transform = `rotateY(${-e * 180}deg)`;
-                        l.el.style.zIndex = e < .5 ? N - l.k : N + l.k;
-                        const s = Math.sin(e * Math.PI) * .9;
+                        const f = fl[l.k] || 0, e = f * f * (3 - 2 * f), lift = Math.sin(e * Math.PI);
+                        l.el.style.transform = `translateZ(${lift * 70}px) rotateY(${-e * 180}deg) rotateZ(${lift * -1.2}deg)`;
+                        castEl.style.opacity = Math.max(+castEl.style.opacity || 0, lift * .55);
+                        l.el.style.zIndex = e > 0 && e < 1 ? 2000 : (e < .5 ? N - l.k : N + l.k);
+                        const s = lift;
                         [...l.el.querySelectorAll('.lsh')].forEach(h => h.style.opacity = s);
                     });
                 }
@@ -5348,12 +5363,13 @@
             function loop() {
                 const max = diary.scrollHeight - diary.clientHeight, t = max > 0 ? diary.scrollTop / max : 0;
                 sp += (t - sp) * .14; if (Math.abs(t - sp) < .0004) sp = t;
-                apply(sp);
+                const now = performance.now(), dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
+                apply(sp, dt);
                 raf = opened ? requestAnimationFrame(loop) : 0;
             }
             function open() {
                 if (opened) return; opened = true;
-                build(); diary.scrollTop = 0; sp = 0;
+                build(); diary.scrollTop = 0; sp = 0; fa = {};
                 root.classList.add('diary-open'); diary.classList.add('on'); diary.setAttribute('aria-hidden', 'false');
                 requestAnimationFrame(() => pages.forEach(fit)); setTimeout(() => pages.forEach(fit), 400);
                 if (!raf) raf = requestAnimationFrame(loop);
@@ -5368,7 +5384,7 @@
             mq.addEventListener('change', () => { if (opened) { build(); diary.scrollTop = 0; sp = 0 } });
             addEventListener('resize', () => { if (opened && built) { space.style.height = (innerHeight * (1 + total * .7)) + 'px'; pages.forEach(fit) } });
             let armed = false;
-            document.getElementById('yes').addEventListener('click', () => { if (armed) return; armed = true; setTimeout(() => { open(); armed = false }, 5000) });
+            document.getElementById('yes').addEventListener('click', () => { if (armed) return; armed = true; setTimeout(() => { open(); armed = false }, 3000) });
             window.__openDiary = open;
         })();
     </script>
