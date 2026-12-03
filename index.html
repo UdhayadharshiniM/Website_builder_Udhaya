@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Tamil:wght@400;500;600&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600&family=Noto+Serif+Tamil:wght@400;500;600&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <script>
         (() => {
@@ -2251,6 +2251,249 @@
             overflow: hidden
         }
 
+        html.diary-open,
+        html.diary-open body {
+            overflow: hidden
+        }
+
+        #diary {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 40%, #3a2216, #140a06 75%);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease, visibility 0s 1.2s;
+            overscroll-behavior: contain;
+            scrollbar-width: none
+        }
+
+        #diary::-webkit-scrollbar {
+            display: none
+        }
+
+        #diary.on {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 1.2s ease
+        }
+
+        .dstage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100svh;
+            display: grid;
+            place-items: center;
+            perspective: 2600px
+        }
+
+        .dclose {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 5;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 240, 215, .12);
+            border: 1px solid rgba(236, 201, 140, .45);
+            color: #f3dfb8;
+            font-size: 1.4rem;
+            line-height: 1;
+            display: grid;
+            place-items: center
+        }
+
+        .dhint {
+            position: fixed;
+            bottom: 1.1rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 5;
+            font-family: "Caveat", "Noto Sans Tamil", cursive;
+            font-size: 1.25rem;
+            color: #e7cfa0;
+            letter-spacing: .04em;
+            transition: opacity .6s;
+            pointer-events: none
+        }
+
+        .book {
+            --bh: min(82svh, 52vw);
+            position: relative;
+            height: var(--bh);
+            width: calc(var(--bh) * 1.5);
+            padding: 14px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #6e3d22, #3d1f10 60%, #54301b);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, .65), inset 0 0 0 2px rgba(0, 0, 0, .25), inset 0 2px 0 rgba(255, 220, 170, .18);
+            transform: scale(.9) translateY(30px);
+            transition: transform 1.4s cubic-bezier(.16, 1, .3, 1)
+        }
+
+        #diary.on .book {
+            transform: none
+        }
+
+        .spread {
+            position: relative;
+            height: 100%;
+            transform-style: preserve-3d
+        }
+
+        .half {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%
+        }
+
+        .half.left {
+            left: 0
+        }
+
+        .half.right {
+            right: 0
+        }
+
+        .pg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            --lh: clamp(26px, 4.3svh, 36px);
+            background:
+                linear-gradient(90deg, transparent calc(14% - 1px), rgba(176, 62, 50, .38) calc(14% - 1px), rgba(176, 62, 50, .38) 14%, transparent 14%),
+                repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--lh) - 1px), rgba(120, 88, 50, .3) calc(var(--lh) - 1px), rgba(120, 88, 50, .3) var(--lh)) 0 calc(var(--lh) * 1.6),
+                radial-gradient(circle at 20% 15%, rgba(190, 140, 70, .18), transparent 40%), radial-gradient(circle at 85% 90%, rgba(170, 120, 60, .22), transparent 45%),
+                linear-gradient(#f4e6c1, #ead6a6)
+        }
+
+        .pg.l {
+            border-radius: 8px 0 0 8px;
+            box-shadow: inset -26px 0 28px -16px rgba(80, 45, 15, .5)
+        }
+
+        .pg.r {
+            border-radius: 0 8px 8px 0;
+            box-shadow: inset 26px 0 28px -16px rgba(80, 45, 15, .5)
+        }
+
+        .pgin {
+            position: absolute;
+            inset: calc(var(--lh) * 1.2) 7% calc(var(--lh) * .6) 18%;
+            overflow: hidden;
+            font-family: "Caveat", "Noto Sans Tamil", cursive;
+            font-size: var(--fs, 1.5rem);
+            line-height: var(--lh);
+            color: #3b2414
+        }
+
+        .pgin h2 {
+            font-family: inherit;
+            font-size: 1.35em;
+            font-weight: 600;
+            line-height: var(--lh);
+            margin: 0
+        }
+
+        .pgin p {
+            margin: 0
+        }
+
+        .pgin .sp {
+            height: var(--lh)
+        }
+
+        .pgin em {
+            color: #8a2d2d
+        }
+
+        .pgn {
+            position: absolute;
+            bottom: calc(var(--lh) * .15);
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: "Caveat", cursive;
+            color: rgba(70, 40, 15, .55);
+            font-size: 1rem
+        }
+
+        .pgin .w {
+            opacity: 0;
+            display: inline-block;
+            transform: translateY(4px);
+            filter: blur(1.2px)
+        }
+
+        .pgin .gap {
+            display: inline-block;
+            width: .28em
+        }
+
+        .leaf {
+            position: absolute;
+            inset: 0;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            will-change: transform
+        }
+
+        .leaf .pg.b {
+            transform: rotateY(180deg)
+        }
+
+        .lsh {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(40, 20, 5, .55), transparent 70%);
+            opacity: 0;
+            pointer-events: none;
+            border-radius: inherit
+        }
+
+        .pg.b .lsh {
+            background: linear-gradient(270deg, rgba(40, 20, 5, .55), transparent 70%)
+        }
+
+        .sheet {
+            position: absolute;
+            inset: 0;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            will-change: transform
+        }
+
+        @media(max-width:899px) {
+            .book {
+                width: 100vw;
+                height: 100vh;
+                height: 100svh;
+                padding: 8px;
+                border-radius: 0
+            }
+
+            .pg {
+                --lh: clamp(26px, 4.6svh, 34px)
+            }
+
+            .pg.l,
+            .pg.r {
+                border-radius: 6px;
+                box-shadow: inset 18px 0 22px -14px rgba(80, 45, 15, .5)
+            }
+
+            .pgin {
+                inset: calc(var(--lh) * 1.1) 6% calc(var(--lh) * .8) 17%
+            }
+        }
+
         .chap-btn {
             margin-top: 1.6rem;
             align-self: flex-start;
@@ -4376,6 +4619,41 @@
                 </svg></button>
         </div>
     </div>
+    <template id="diaryPages">
+        <div class="dpage">
+            <h2>Dear Mathan,</h2>
+            <p>This is the first page of our little diary.</p>
+            <p>Write anything here, in English or in Tamil.</p>
+        </div>
+        <div class="dpage">
+            <p>Every .dpage is one paper of the notebook.</p>
+            <p>Each line you write fades in as you scroll.</p>
+        </div>
+        <div class="dpage">
+            <h2>Chapter two</h2>
+            <p>When a page is full, it flips and the next one starts writing.</p>
+        </div>
+        <div class="dpage">
+            <p>Replace these sample pages with your own words.</p>
+        </div>
+        <div class="dpage">
+            <p>Add as many pages as you like.</p>
+        </div>
+        <div class="dpage">
+            <p>Forever yours, <em>Dimple</em></p>
+        </div>
+    </template>
+    <div id="diary" aria-hidden="true">
+        <button class="dclose" id="dclose" aria-label="Close diary">&times;</button>
+        <div class="dhint" id="dhint">scroll to turn the pages</div>
+        <div class="dspace" id="dspace">
+            <div class="dstage">
+                <div class="book" id="dbook">
+                    <div class="spread" id="dspread"></div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="cover">
         <div class="blinds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="hcover"
             viewBox="0 0 24 24">
@@ -4567,7 +4845,7 @@
             const maxY = () => document.documentElement.scrollHeight - innerHeight;
             if (smoothOn) {
                 addEventListener('wheel', e => {
-                    if (e.ctrlKey) return;
+                    if (e.ctrlKey || root.classList.contains('diary-open')) return;
                     e.preventDefault();
                     if (root.classList.contains('locked')) return;
                     const d = e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight : 1;
@@ -4965,6 +5243,133 @@
             fx(q('#qWrap'), { hearts: 0, stars: 9, fall: true, size: [9, 16], h: '90vh' });
             all('.phero').forEach(h => fx(h, { hearts: 5, stars: 3, size: [10, 18], h: '-70vh' }));
             fx(q('#fReveal'), { hearts: 8, stars: 4, size: [12, 22], h: '-90vh' });
+        })();
+    </script>
+    <script>
+        (() => {
+            const root = document.documentElement, diary = document.getElementById('diary'), spread = document.getElementById('dspread'), space = document.getElementById('dspace'), hint = document.getElementById('dhint');
+            const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+            const mq = matchMedia('(max-width:899px)');
+            let pages = [], steps = [], total = 1, leaves = [], sheets = [], mobile = false, built = false, sp = 0, raf = 0, opened = false;
+            const tpl = () => [...document.getElementById('diaryPages').content.querySelectorAll('.dpage')];
+            function words(el) {
+                const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = [];
+                while (w.nextNode()) list.push(w.currentNode);
+                const out = [];
+                list.forEach(n => {
+                    const parts = n.textContent.split(/(\s+)/), f = document.createDocumentFragment();
+                    parts.forEach(p => {
+                        if (!p) return;
+                        if (/^\s+$/.test(p)) { const g = document.createElement('span'); g.className = 'gap'; f.appendChild(g); return }
+                        const s = document.createElement('span'); s.className = 'w'; s.textContent = p; f.appendChild(s); out.push(s);
+                    });
+                    n.replaceWith(f);
+                });
+                return out;
+            }
+            function mk(src, cls, num) {
+                const pg = document.createElement('div'); pg.className = 'pg ' + cls;
+                const inn = document.createElement('div'); inn.className = 'pgin';
+                if (src) inn.append(...[...src.cloneNode(true).childNodes]);
+                pg.appendChild(inn);
+                const sh = document.createElement('i'); sh.className = 'lsh'; pg.appendChild(sh);
+                if (src) { const n = document.createElement('span'); n.className = 'pgn'; n.textContent = num; pg.appendChild(n) }
+                return { el: pg, inn, sh, w: src ? words(inn) : [], r: 0 };
+            }
+            function fit(pg) {
+                const inn = pg.inn; let fs = mobile ? 1.5 : 1.6;
+                inn.style.setProperty('--fs', fs + 'rem');
+                let g = 0;
+                while (inn.scrollHeight > inn.clientHeight + 1 && fs > .8 && g++ < 30) { fs -= .05; inn.style.setProperty('--fs', fs + 'rem') }
+            }
+            function build() {
+                spread.innerHTML = ''; mobile = mq.matches; leaves = []; sheets = []; steps = [];
+                const src = tpl(), mkw = p => Math.max(.7, p.w.length / 22);
+                if (mobile) {
+                    pages = src.map((s, i) => mk(s, 'l', i + 1));
+                    pages.forEach((p, i) => { const sh = document.createElement('div'); sh.className = 'sheet'; sh.style.zIndex = pages.length - i; sh.appendChild(p.el); spread.appendChild(sh); sheets.push(sh) });
+                    pages.forEach((p, i) => { steps.push({ t: 'r', i, w: mkw(p) }); if (i < pages.length - 1) steps.push({ t: 'f', i, w: .8 }) });
+                } else {
+                    const L = document.createElement('div'); L.className = 'half left'; const R = document.createElement('div'); R.className = 'half right';
+                    spread.append(L, R);
+                    pages = src.map((s, i) => mk(s, i % 2 ? 'r' : 'l', i + 1));
+                    L.appendChild(pages[0].el);
+                    const base = mk(null, 'r', 0); R.appendChild(base.el);
+                    const n = pages.length, LC = Math.ceil((n - 1) / 2);
+                    steps.push({ t: 'r', i: 0, w: mkw(pages[0]) });
+                    for (let k = 0; k < LC; k++) {
+                        const f = pages[2 * k + 1], b = pages[2 * k + 2];
+                        const leaf = document.createElement('div'); leaf.className = 'leaf';
+                        f.el.className = 'pg r'; leaf.appendChild(f.el);
+                        if (b) { b.el.className = 'pg l b'; leaf.appendChild(b.el) }
+                        R.appendChild(leaf); leaves.push({ el: leaf, k, hasBack: !!b, f: 0 });
+                        steps.push({ t: 'r', i: 2 * k + 1, w: mkw(f) });
+                        if (b) { steps.push({ t: 'f', i: k, w: .8 }); steps.push({ t: 'r', i: 2 * k + 2, w: mkw(b) }) }
+                    }
+                }
+                total = steps.reduce((s, x) => s + x.w, 0);
+                let acc = 0; steps.forEach(s => { s.a = acc; acc += s.w });
+                space.style.height = (innerHeight * (1 + total * .7)) + 'px';
+                built = true;
+                requestAnimationFrame(() => pages.forEach(fit));
+            }
+            function apply(p) {
+                const x = p * total;
+                pages.forEach(pg => pg.r = 0);
+                const fl = {};
+                steps.forEach(s => {
+                    const t = clamp((x - s.a) / s.w);
+                    if (s.t === 'r') pages[s.i].r = t; else fl[s.i] = t;
+                });
+                pages.forEach(pg => {
+                    const n = pg.w.length, v = pg.r * (n + 3);
+                    pg.w.forEach((w, i) => { const o = clamp(v - i); w.style.opacity = o; w.style.transform = `translateY(${(1 - o) * 4}px)`; w.style.filter = `blur(${(1 - o) * 1.2}px)` });
+                });
+                if (mobile) {
+                    sheets.forEach((sh, i) => {
+                        const f = fl[i] || 0, e = f * f * (3 - 2 * f);
+                        sh.style.transform = `rotateY(${-e * 170}deg)`;
+                        sh.style.opacity = f > .85 ? clamp(1 - (f - .85) / .15) : 1;
+                        sh.style.visibility = f >= 1 ? 'hidden' : 'visible';
+                        pages[i].sh.style.opacity = Math.sin(e * Math.PI) * .9;
+                    });
+                } else {
+                    const N = leaves.length;
+                    leaves.forEach(l => {
+                        const f = fl[l.k] || 0, e = f * f * (3 - 2 * f);
+                        l.el.style.transform = `rotateY(${-e * 180}deg)`;
+                        l.el.style.zIndex = e < .5 ? N - l.k : N + l.k;
+                        const s = Math.sin(e * Math.PI) * .9;
+                        [...l.el.querySelectorAll('.lsh')].forEach(h => h.style.opacity = s);
+                    });
+                }
+                hint.style.opacity = p < .02 ? 1 : 0;
+            }
+            function loop() {
+                const max = diary.scrollHeight - diary.clientHeight, t = max > 0 ? diary.scrollTop / max : 0;
+                sp += (t - sp) * .14; if (Math.abs(t - sp) < .0004) sp = t;
+                apply(sp);
+                raf = opened ? requestAnimationFrame(loop) : 0;
+            }
+            function open() {
+                if (opened) return; opened = true;
+                build(); diary.scrollTop = 0; sp = 0;
+                root.classList.add('diary-open'); diary.classList.add('on'); diary.setAttribute('aria-hidden', 'false');
+                requestAnimationFrame(() => pages.forEach(fit)); setTimeout(() => pages.forEach(fit), 400);
+                if (!raf) raf = requestAnimationFrame(loop);
+            }
+            function close() {
+                if (!opened) return; opened = false;
+                diary.classList.remove('on'); diary.setAttribute('aria-hidden', 'true');
+                setTimeout(() => root.classList.remove('diary-open'), 600);
+            }
+            document.getElementById('dclose').addEventListener('click', close);
+            addEventListener('keydown', e => { if (e.key === 'Escape' && opened) close() });
+            mq.addEventListener('change', () => { if (opened) { build(); diary.scrollTop = 0; sp = 0 } });
+            addEventListener('resize', () => { if (opened && built) { space.style.height = (innerHeight * (1 + total * .7)) + 'px'; pages.forEach(fit) } });
+            let armed = false;
+            document.getElementById('yes').addEventListener('click', () => { if (armed) return; armed = true; setTimeout(() => { open(); armed = false }, 5000) });
+            window.__openDiary = open;
         })();
     </script>
 </body>
