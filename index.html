@@ -2366,10 +2366,7 @@
             overflow: hidden;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            --lh: clamp(26px, 4.3svh, 36px);
             background:
-                linear-gradient(90deg, transparent calc(14% - 1px), rgba(176, 62, 50, .38) calc(14% - 1px), rgba(176, 62, 50, .38) 14%, transparent 14%),
-                repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--lh) - 1px), rgba(120, 88, 50, .3) calc(var(--lh) - 1px), rgba(120, 88, 50, .3) var(--lh)) 0 calc(var(--lh) * 1.6),
                 radial-gradient(circle at 20% 15%, rgba(190, 140, 70, .18), transparent 40%), radial-gradient(circle at 85% 90%, rgba(170, 120, 60, .22), transparent 45%),
                 linear-gradient(#f4e6c1, #ead6a6)
         }
@@ -2386,28 +2383,32 @@
 
         .pgin {
             position: absolute;
-            inset: calc(var(--lh) * 1.2) 7% calc(var(--lh) * .6) 18%;
+            inset: 7% 9% 9% 9%;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             font-family: "Caveat", "Noto Sans Tamil", cursive;
             font-size: var(--fs, 1.5rem);
-            line-height: var(--lh);
-            color: #3b2414
+            line-height: 1.4;
+            color: #2e1a0c;
+            font-weight: 600
         }
 
         .pgin h2 {
             font-family: inherit;
-            font-size: 1.35em;
+            font-size: 1.3em;
             font-weight: 600;
-            line-height: var(--lh);
-            margin: 0
+            line-height: 1.25;
+            margin: 0 0 .5em
         }
 
         .pgin p {
-            margin: 0
+            margin: 0 0 .65em
         }
 
-        .pgin .sp {
-            height: var(--lh)
+        .pgin p:last-child {
+            margin-bottom: 0
         }
 
         .pgin em {
@@ -2416,7 +2417,7 @@
 
         .pgn {
             position: absolute;
-            bottom: calc(var(--lh) * .15);
+            bottom: 2.4%;
             left: 0;
             right: 0;
             text-align: center;
@@ -2490,10 +2491,6 @@
                 border-radius: 0
             }
 
-            .pg {
-                --lh: clamp(26px, 4.6svh, 34px)
-            }
-
             .pg.l,
             .pg.r {
                 border-radius: 6px;
@@ -2501,7 +2498,7 @@
             }
 
             .pgin {
-                inset: calc(var(--lh) * 1.1) 6% calc(var(--lh) * .8) 17%
+                inset: 9% 8% 8% 8%
             }
         }
 
@@ -5297,10 +5294,12 @@
                 return { el: pg, inn, sh, w: src ? words(inn) : [], r: 0 };
             }
             function fit(pg) {
-                const inn = pg.inn; let fs = mobile ? 1.5 : 1.6;
-                inn.style.setProperty('--fs', fs + 'rem');
-                let g = 0;
-                while (inn.scrollHeight > inn.clientHeight + 1 && fs > .8 && g++ < 30) { fs -= .05; inn.style.setProperty('--fs', fs + 'rem') }
+                const inn = pg.inn; let lo = .7, hi = mobile ? 2.3 : 2.6;
+                for (let g = 0; g < 14; g++) {
+                    const m = (lo + hi) / 2; inn.style.setProperty('--fs', m + 'rem');
+                    if (inn.scrollHeight > inn.clientHeight + 1) hi = m; else lo = m;
+                }
+                inn.style.setProperty('--fs', lo + 'rem');
             }
             function build() {
                 spread.innerHTML = ''; mobile = mq.matches; leaves = []; sheets = []; steps = [];
